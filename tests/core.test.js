@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {newProject,newShot,normalize,totals,promptFor,formatDuration} from '../core.js';
+test('blank project totals',()=>{assert.deepEqual(totals(newProject()),{duration:0,approved:0,estimate:0,actual:0})});
+test('shot duration, approval and expense totals',()=>{let p=newProject();p.shots=[{...newShot(),duration:9,status:'Approved'},{...newShot(),duration:14}];p.budget=[{estimate:200,actual:180},{estimate:100,actual:120}];assert.deepEqual(totals(p),{duration:23,approved:1,estimate:300,actual:300})});
+test('prompts include camera settings and locked references only',()=>{let s={...newShot(),title:'Test',subject:'A runner',lens:'35mm'};let q=promptFor(s,[{name:'Coat',notes:'Blue coat',locked:true},{name:'Hat',notes:'Red hat',locked:false}]);assert.match(q,/35mm/);assert.match(q,/Blue coat/);assert.doesNotMatch(q,/Red hat/)});
+test('invalid import is rejected',()=>assert.throws(()=>normalize({version:2})));
+test('import normalizes malformed fields and preserves project data',()=>{let p=newProject();p.shots=[{...newShot(),title:'Shot 1',duration:-3,movement:'bad'}];p.budget=[{name:'Food',actual:-10,estimate:20}];let q=normalize(p);assert.equal(q.shots[0].title,'Shot 1');assert.equal(q.shots[0].duration,8);assert.equal(q.shots[0].movement,'Static');assert.equal(q.budget[0].actual,0)});
+test('runtime format',()=>assert.equal(formatDuration(179),'2m 59s'));
