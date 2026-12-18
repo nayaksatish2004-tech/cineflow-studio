@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CineFlow Studio</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><span class="logo">CF</span><div><strong>CineFlow</strong><small> STUDIO / v0.1</small></div></div><div class="header-actions"><button id="import">Import JSON</button><button id="export">Export project</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<div class="layout">
+<aside><div class="project"><span class="eyebrow">CURRENT PROJECT</span><input id="project-name" aria-label="Project name" placeholder="Project title" maxlength="100"><label>Episode / film<input id="episode" placeholder="Episode 01" maxlength="100"></label></div>
+<nav aria-label="Workspace"><button class="nav active" data-page="shots">▦ <span>Shot planner</span></button><button class="nav" data-page="continuity">◎ <span>Continuity</span></button><button class="nav" data-page="budget">◇ <span>Budget</span></button></nav><p class="local">● Saved locally on this device</p></aside>
+<main><div class="top"><div><span class="eyebrow">PRODUCTION WORKSPACE</span><h1 id="heading">Shot planner</h1></div><button class="primary" id="add-shot">+ New shot</button></div><div id="metrics" class="metrics"></div><div id="page"></div><div role="status" id="status" aria-live="polite"></div></main>
+</div>
+<script type="module" src="app.js"></script></body></html>
